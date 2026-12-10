@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+* `GenericBitSet` now panics on an index equal to `MAX_EID`. That index used to be accepted, but
+  then reported as present by `contains` while iteration skipped it. ([#69])
+
+[#69]: https://github.com/amethyst/hibitset/issues/69
+
 ## 0.6.4 (2023-07-16)
 
 * Fix UB reported by Miri and remove unmaintained `atom` dependency which has open soundness

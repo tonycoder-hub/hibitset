@@ -92,7 +92,7 @@ impl<T: UnsignedInteger> GenericBitSet<T> {
 
     #[inline]
     fn valid_range(max: Index) {
-        if T::MAX_EID < max {
+        if max >= T::MAX_EID {
             panic!(
                 "Expected index to be less then {}, found {}",
                 T::MAX_EID,
@@ -678,6 +678,21 @@ mod tests {
         for i in 0..100_000 {
             assert!(c.contains(i));
         }
+    }
+
+    #[test_with(u32, u64, usize)]
+    fn insert_last_index<T: UnsignedInteger>() {
+        let last = T::MAX_EID - 1;
+        let mut c = GenericBitSet::<T>::new();
+        assert!(!c.add(last));
+        assert!(c.contains(last));
+        assert_eq!((&c).iter().collect::<Vec<_>>(), [last]);
+    }
+
+    #[test_with(u32, u64, usize)]
+    fn insert_past_last_index<T: UnsignedInteger>() {
+        let result = std::panic::catch_unwind(|| GenericBitSet::<T>::new().add(T::MAX_EID));
+        assert!(result.is_err());
     }
 
     #[test_with(u32, u64, usize)]
